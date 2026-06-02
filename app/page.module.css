@@ -5,10 +5,41 @@
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
 .title {
   font-size: 26px;
   font-weight: 700;
   margin: 0 0 20px;
+}
+
+/* Title inside the header handles its own spacing via the header. */
+.header .title {
+  margin: 0;
+}
+
+.editLink {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border: 1px solid #d4d4d4;
+  border-radius: 999px;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.editLink:active {
+  background: #ececec;
 }
 
 .empty {
@@ -207,6 +238,30 @@
   background: #0059c9;
 }
 
+.resetButton {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 14px 28px;
+  border: 1px solid #d4d4d4;
+  border-radius: 12px;
+  background: #fff;
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.resetButton:active:not(:disabled) {
+  background: #ececec;
+}
+
+.resetButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 /* ---- add product form (/add route) ---- */
 
 .addForm {
@@ -292,5 +347,21 @@
   .footer {
     background: #0a0a0a;
     border-top-color: #2a2a2a;
+  }
+  .resetButton {
+    background: #1a1a1a;
+    border-color: #333;
+    color: #ddd;
+  }
+  .resetButton:active:not(:disabled) {
+    background: #2a2a2a;
+  }
+  .editLink {
+    background: #1a1a1a;
+    border-color: #333;
+    color: #ddd;
+  }
+  .editLink:active {
+    background: #2a2a2a;
   }
 }

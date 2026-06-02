@@ -48,10 +48,16 @@ function Calculator() {
     });
   }
 
+  function resetCounts() {
+    setCounts({});
+  }
+
   const total = products.reduce(
     (sum, p) => sum + p.price * (counts[p.name] || 0),
     0
   );
+
+  const hasCounts = products.some((p) => (counts[p.name] || 0) > 0);
 
   // Carry the current product list to the edit route.
   const query = searchParams.toString();
@@ -59,7 +65,12 @@ function Calculator() {
 
   return (
     <main className={styles.main}>
-      <h1 className={styles.title}>Preisrechner</h1>
+      <header className={styles.header}>
+        <h1 className={styles.title}>Preisrechner</h1>
+        <Link className={styles.editLink} href={changeHref}>
+          Bearbeiten
+        </Link>
+      </header>
 
       {products.length === 0 ? (
         <p className={styles.empty}>
@@ -113,9 +124,14 @@ function Calculator() {
           <span>Summe</span>
           <span className={styles.totalValue}>{formatEur(total)}</span>
         </div>
-        <Link className={styles.addLink} href={changeHref}>
-          Produkte bearbeiten
-        </Link>
+        <button
+          className={styles.resetButton}
+          type="button"
+          onClick={resetCounts}
+          disabled={!hasCounts}
+        >
+          Zurücksetzen
+        </button>
       </div>
     </main>
   );
