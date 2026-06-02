@@ -1,142 +1,296 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
-}
-
 .main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 32px 16px 140px;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 20px;
+}
+
+.empty {
+  color: #999;
+  text-align: center;
+  padding: 48px 0;
+}
+
+/* ---- product list (stacked cards, mobile-first) ---- */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
   flex-direction: column;
-  align-items: flex-start;
+  gap: 10px;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid #ededed;
+  border-radius: 12px;
+  background: #fafafa;
+}
+
+.itemTop {
+  display: flex;
   justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+  align-items: baseline;
+  gap: 12px;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
+.itemName {
   font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
+  font-size: 17px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
+.itemSubtotal {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 17px;
+  white-space: nowrap;
 }
 
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
+.itemBottom {
   display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.itemPrice {
+  color: #777;
   font-size: 14px;
 }
 
-.ctas a {
+.counter {
   display: flex;
-  justify-content: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  gap: 6px;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
+.counterButton {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d4d4d4;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: #111;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.counterButton:active:not(:disabled) {
+  background: #ececec;
+}
+
+.counterButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.count {
+  min-width: 32px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 17px;
+}
+
+/* ---- edit list (/change route) ---- */
+
+.editList {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.editItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #ededed;
+  border-radius: 12px;
+  background: #fafafa;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+.editName {
+  flex: 1 1 auto;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
+.editPrice {
+  color: #777;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 
-  .intro {
-    gap: 16px;
-  }
+.editRemove {
+  border: 1px solid #f0c0c0;
+  background: transparent;
+  color: #d00;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
 
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
+.editRemove:active {
+  background: #fbeaea;
+}
+
+/* ---- sticky footer with total + add button ---- */
+
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  border-top: 1px solid #e5e5e5;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+}
+
+.footer > * {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.totalValue {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.addLink {
+  display: block;
+  text-align: center;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #0070f3;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.addLink:active {
+  background: #0059c9;
+}
+
+/* ---- add product form (/add route) ---- */
+
+.addForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d4d4d4;
+  border-radius: 12px;
+  font-size: 16px; /* >=16px avoids iOS zoom-on-focus */
+  background: #fff;
+  color: #111;
+}
+
+.input:focus {
+  outline: 2px solid #0070f3;
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+.error {
+  margin: -4px 0 0;
+  color: #e00;
+  font-size: 14px;
+}
+
+.addButton {
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #0070f3;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.addButton:active {
+  background: #0059c9;
 }
 
 @media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+  .input {
+    background: #1a1a1a;
+    border-color: #333;
+    color: #fff;
   }
-
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .item {
+    background: #141414;
+    border-color: #2a2a2a;
+  }
+  .itemPrice {
+    color: #999;
+  }
+  .counterButton {
+    background: #1a1a1a;
+    border-color: #333;
+    color: #fff;
+  }
+  .counterButton:active:not(:disabled) {
+    background: #2a2a2a;
+  }
+  .editItem {
+    background: #141414;
+    border-color: #2a2a2a;
+  }
+  .editPrice {
+    color: #999;
+  }
+  .editRemove {
+    border-color: #5a2a2a;
+    color: #ff6b6b;
+  }
+  .editRemove:active {
+    background: #2a1414;
+  }
+  .footer {
+    background: #0a0a0a;
+    border-top-color: #2a2a2a;
   }
 }
