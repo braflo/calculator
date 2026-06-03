@@ -21,6 +21,9 @@ function Calculator() {
   const [counts, setCounts] = useState<Counts>({});
   const [loaded, setLoaded] = useState(false);
 
+  // What the customer handed over, for the change calculation.
+  const [paid, setPaid] = useState("");
+
   useEffect(() => {
     try {
       const raw = localStorage.getItem(COUNTS_KEY);
@@ -50,6 +53,7 @@ function Calculator() {
 
   function resetCounts() {
     setCounts({});
+    setPaid("");
   }
 
   const total = products.reduce(
@@ -58,6 +62,12 @@ function Calculator() {
   );
 
   const hasCounts = products.some((p) => (counts[p.name] || 0) > 0);
+
+  const paidValue = Number(paid.replace(",", "."));
+  const hasPaid = paid.trim() !== "" && Number.isFinite(paidValue);
+  const change = hasPaid ? paidValue - total : null;
+
+  const canReset = hasCounts || paid.trim() !== "";
 
   // Carry the current product list to the edit route.
   const query = searchParams.toString();
@@ -124,11 +134,41 @@ function Calculator() {
           <span>Summe</span>
           <span className={styles.totalValue}>{formatEur(total)}</span>
         </div>
+        <div className={styles.payRow}>
+          <label className={styles.payLabel} htmlFor="paid">
+            Gegeben
+          </label>
+          <div className={styles.payInputWrap}>
+            <input
+              id="paid"
+              className={styles.payInput}
+              type="number"
+              min="0"
+              step="0.01"
+              inputMode="decimal"
+              placeholder="0,00"
+              value={paid}
+              onChange={(e) => setPaid(e.target.value)}
+              aria-label="Erhaltener Betrag in EUR"
+            />
+            <span className={styles.payCurrency}>€</span>
+          </div>
+        </div>
+        {hasPaid && change !== null && (
+          <div className={styles.changeRow}>
+            <span>Wechselgeld</span>
+            <span
+              className={change < 0 ? styles.changeNegative : styles.changeValue}
+            >
+              {formatEur(change)}
+            </span>
+          </div>
+        )}
         <button
           className={styles.resetButton}
           type="button"
           onClick={resetCounts}
-          disabled={!hasCounts}
+          disabled={!canReset}
         >
           Zurücksetzen
         </button>
