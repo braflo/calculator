@@ -163,6 +163,7 @@
 
 .editName {
   flex: 1 1 auto;
+  min-width: 0; /* allow the name to shrink/ellipsis instead of pushing the button off-screen */
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;

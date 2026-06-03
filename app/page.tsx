@@ -74,7 +74,7 @@ function Calculator() {
 
       {products.length === 0 ? (
         <p className={styles.empty}>
-          Noch keine Produkte. Tippe auf „Produkte bearbeiten".
+          Noch keine Produkte. Tippe auf „Bearbeiten".
         </p>
       ) : (
         <ul className={styles.list}>
